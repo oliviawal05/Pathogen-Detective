@@ -482,6 +482,37 @@ header h1 {
   color: #f3f7f5;
 }
 
+/* CLINICAL LABORATORY TABLE */
+
+.clinical-lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #f3f7f5;
+  font-size: 15px;
+  text-align: left;
+}
+
+.clinical-lab-table th {
+  background: #254650;
+  color: #e8c86d;
+  padding: 12px 10px;
+  border-bottom: 2px solid #e8c86d;
+}
+
+.clinical-lab-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #42616a;
+}
+
+.clinical-lab-table tr:hover {
+  background: #254650;
+}
+
+#ClinicalLabNotes {
+  margin-top: 18px;
+  line-height: 1.7;
+}
+
 
 </style>
 </head>
@@ -618,18 +649,37 @@ header h1 {
 
   <div class="case-section">
     <h3>Laboratory Work-up</h3>
-    <div class="lab-results-container">
-    <div class="lab-column">
-     
-        <ul id="CaseLabs"></ul>
+  
+<div class="lab-results-container">
+
+  <div class="lab-column" id="StandardLabsColumn">
+    <ul id="CaseLabs"></ul>
+  </div>
+
+  <div class="lab-column" id="ReferenceLabsColumn">
+    <h3>Reference Ranges</h3>
+    <ul id="ReferenceLabs"></ul>
+  </div>
+
+  <div class="lab-column" id="ClinicalLabTableColumn" hidden>
+    <div style="overflow-x: auto;">
+      <table class="clinical-lab-table">
+        <thead>
+          <tr>
+            <th>Test</th>
+            <th>Patient Result</th>
+            <th>Reference Range</th>
+          </tr>
+        </thead>
+        <tbody id="ClinicalLabTableBody"></tbody>
+      </table>
     </div>
 
-    <div class="lab-column" id="ReferenceLabsColumn">
-        <h3>Reference Ranges </h3>
-        <ul id="ReferenceLabs"></ul>
-    </div>
+    <ul id="ClinicalLabNotes"></ul>
   </div>
-  </div>
+
+</div>
+
 
   <div class="case-section">
     <h3>Your Investigation</h3>
@@ -796,7 +846,7 @@ const cases = [
       "Swelling of the surrounding skin",
       "Mild fever",
       "Body aches",
-      "General fatigue",
+      "Gexfneral fatigue",
       "Swollen lymph nodes"
     ],
    
@@ -1063,20 +1113,60 @@ document.getElementById("CaseAdditionalInformation").hidden =
   !currentCase.additionalInformation;
 
 fillList("CaseSymptoms", currentCase.symptoms);
+
+fillList("CaseSymptoms", currentCase.symptoms);
 fillList("CaseLabs", currentCase.labs);
 
-// Show reference ranges only for Anthrax and Tuberculosis
+// Show clinical tables only for Anthrax and Tuberculosis
 const showReferenceRanges = [
-    "Bacillus anthracis",
-    "Mycobacterium tuberculosis"
+  "Bacillus anthracis",
+  "Mycobacterium tuberculosis"
 ].includes(currentCase.name);
 
-document.getElementById("ReferenceLabsColumn").style.display =
-    showReferenceRanges ? "block" : "none";
+const labItems = currentCase.labs || [];
 
-fillList("ReferenceLabs", showReferenceRanges
-    ? (currentCase.referenceLabs || [])
-    : []);
+document.getElementById("StandardLabsColumn").style.display =
+  showReferenceRanges ? "none" : "block";
+
+document.getElementById("ReferenceLabsColumn").style.display = "none";
+
+document.getElementById("ClinicalLabTableColumn").hidden =
+  !showReferenceRanges;
+
+const tableBody = document.getElementById("ClinicalLabTableBody");
+tableBody.innerHTML = "";
+
+const additionalLabNotes = [];
+
+if (showReferenceRanges) {
+  labItems.forEach(item => {
+    const match = item.match(
+      /^(.*?)\s*:\s*(.*?)\s*\(Reference range:\s*(.*?)\)\s*$/
+    );
+
+    if (match) {
+      const row = document.createElement("tr");
+
+      [match[1], match[2], match[3]].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+      tableBody.appendChild(row);
+    } else {
+      additionalLabNotes.push(item);
+    }
+  });
+}
+
+fillList("ClinicalLabNotes", additionalLabNotes);
+
+document.getElementById("ClinicalLabNotes").hidden =
+  additionalLabNotes.length === 0;
+
+fillList("ReferenceLabs", []);
+
   // Reset the investigation
   document.getElementById("QuestionCount").textContent =
     "Questions asked: 0 | Score: 100 points";
