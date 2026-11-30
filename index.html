@@ -58,41 +58,37 @@ button, select {
 
   /* CASE SELECTION BUTTONS */
 
-.case-choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-  margin-top: 25px;
-}
 
 .case-choice {
-  background: #254650;
+  background: linear-gradient(145deg, #254650, #172f39);
   color: #f3f7f5;
-  border: 2px solid #55737b;
-  border-radius: 12px;
-  padding: 22px 15px;
-  min-height: 100px;
-  line-height: 1.5;
-  transition: 0.2s;
+  border: 1px solid #9b8750;
+  border-left: 4px solid #e8c86d;
+  border-radius: 10px;
+  padding: 24px 18px;
+  min-height: 115px;
+  line-height: 1.6;
+  text-align: left;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s ease;
+  position: relative;
 }
 
 .case-choice:hover {
-  background: #345b66;
+  background: linear-gradient(145deg, #345b66, #203d47);
   border-color: #e8c86d;
-  transform: translateY(-3px);
+  box-shadow: 0 0 16px rgba(232, 200, 109, 0.25);
+  transform: translateY(-4px);
 }
 
 .case-choice strong {
   display: block;
   color: #e8c86d;
-  font-size: 17px;
-  margin-bottom: 6px;
+  font-size: 18px;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
 }
 
-@media (max-width: 600px) {
-  .case-choices {
-    grid-template-columns: 1fr;
-  }
 }
   
 .case-section {
