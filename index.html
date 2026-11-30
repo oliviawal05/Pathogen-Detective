@@ -491,10 +491,11 @@ header h1 {
         <ul id="CaseLabs"></ul>
     </div>
 
-    <div class="lab-column">
+    <div class="lab-column" id="ReferenceLabsColumn">
         <h3>Reference Ranges </h3>
         <ul id="ReferenceLabs"></ul>
     </div>
+  </div>
   </div>
 
   <div class="case-section">
@@ -919,7 +920,19 @@ document.getElementById("CaseAdditionalInformation").hidden =
 
 fillList("CaseSymptoms", currentCase.symptoms);
 fillList("CaseLabs", currentCase.labs);
-  fillList("ReferenceLabs", currentCase.referenceLabs || []);
+
+// Show reference ranges only for Anthrax and Tuberculosis
+const showReferenceRanges = [
+    "Bacillus anthracis",
+    "Mycobacterium tuberculosis"
+].includes(currentCase.name);
+
+document.getElementById("ReferenceLabsColumn").style.display =
+    showReferenceRanges ? "block" : "none";
+
+fillList("ReferenceLabs", showReferenceRanges
+    ? (currentCase.referenceLabs || [])
+    : []);
   // Reset the investigation
   document.getElementById("QuestionCount").textContent =
     "Questions asked: 0 | Score: 100 points";
