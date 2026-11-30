@@ -280,6 +280,40 @@ select {
   margin-right: auto !important;
   width: fit-content;
 }
+  .lab-results-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.lab-column {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.lab-column h3 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.lab-column ul {
+    padding-left: 20px;
+}
+
+@media (max-width: 600px) {
+    .lab-results-container {
+        flex-direction: column;
+    }
+
+    .lab-column {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
 </style>
 </head>
 
@@ -415,7 +449,16 @@ select {
 
   <div class="case-section">
     <h3>Laboratory Results</h3>
-    <ul id="CaseLabs"></ul>
+    <div class="lab-results-container">
+    <div class="lab-column">
+        <h3>Patient Laboratory Results</h3>
+        <ul id="CaseLabs"></ul>
+    </div>
+
+    <div class="lab-column">
+        <h3>Reference Ranges (NHS)</h3>
+        <ul id="ReferenceLabs"></ul>
+    </div>
   </div>
 
   <div class="case-section">
@@ -604,14 +647,21 @@ const cases = [
       "Mild dehydration"
     ],
 labs: [
-  "White blood cell count: 13.2 × 10⁹/L (Reference range: 4.0–10.0 × 10⁹/L) — HIGH",
-  "Neutrophils: 10.1 × 10⁹/L (Reference range: 2.0–7.0 × 10⁹/L) — HIGH",
-  "Haemoglobin: 145 g/L (Reference range: 130–180 g/L in males) — NORMAL",
-  "Platelets: 280 × 10⁹/L (Reference range: 150–410 × 10⁹/L) — NORMAL",
-  "Urea: 5.2 mmol/L (Reference range: 2.5–7.8 mmol/L) — NORMAL",
-  "Stool sample sent for bacterial culture",
-  "Shiga toxin testing requested",
-  "Molecular testing for gastrointestinal pathogens requested"
+    "White blood cell count: 13.2 × 10⁹/L — HIGH",
+    "Neutrophils: 10.1 × 10⁹/L — HIGH",
+    "Haemoglobin: 145 g/L — NORMAL",
+    "Platelets: 280 × 10⁹/L — NORMAL",
+    "Urea: 5.2 mmol/L — NORMAL",
+    "Stool sample sent for bacterial culture",
+    "Shiga toxin testing requested",
+    "Molecular testing for gastrointestinal pathogens requested"
+],
+    referenceLabs: [
+    "White blood cells: 4.0–10.0 × 10⁹/L",
+    "Neutrophils: 2.0–7.0 × 10⁹/L",
+    "Haemoglobin: 130–180 g/L (male); 115–165 g/L (female)",
+    "Platelets: 150–410 × 10⁹/L",
+    "Urea: 2.50–7.80 mmol/L"
 ],
    
   },
@@ -831,6 +881,7 @@ document.getElementById("CaseAdditionalInformation").hidden =
 
 fillList("CaseSymptoms", currentCase.symptoms);
 fillList("CaseLabs", currentCase.labs);
+  fillList("ReferenceLabs", currentCase.referenceLabs || []);
   // Reset the investigation
   document.getElementById("QuestionCount").textContent =
     "Questions asked: 0 | Score: 100 points";
