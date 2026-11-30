@@ -330,6 +330,110 @@ select {
     color: #64748b;
     font-size: 16px;
 }
+  
+/* GREEN ACCENTS */
+
+:root {
+  --green: #39b982;
+  --green-light: #8de0b5;
+  --green-dark: #174d3d;
+  --green-panel: #204b43;
+}
+
+/* Main headings */
+header h1 {
+  color: var(--green-light);
+}
+
+/* Panels */
+.panel {
+  border-color: #34745e;
+}
+
+/* Case selection buttons */
+.case-choice {
+  border-color: #34745e;
+}
+
+.case-choice:hover {
+  background: var(--green-dark);
+  border-color: var(--green);
+}
+
+.case-choice strong {
+  color: var(--green-light);
+}
+
+/* Section headings */
+.case-section h3 {
+  color: var(--green-light);
+  border-bottom-color: var(--green);
+}
+
+/* Pathogen cards */
+.pathogen-card {
+  border-color: #34745e;
+}
+
+.pathogen-card:hover {
+  border-color: var(--green);
+}
+
+/* Secondary buttons */
+.secondary {
+  background: #28634f;
+  color: #ffffff;
+}
+
+.secondary:hover {
+  background: #347d62;
+}
+
+/* Primary button */
+.primary:hover {
+  background: var(--green-light);
+  color: #102630;
+}
+
+/* Question and result areas */
+#QuestionAnswer {
+  border: 1px solid #34745e;
+}
+
+#FinalResult {
+  border: 2px solid var(--green);
+}
+
+/* Case explanations */
+#CaseExplanation {
+  border-color: #34745e;
+}
+
+#CaseExplanation h4 {
+  color: var(--green-light);
+}
+
+/* Deduction note */
+.deduction-note {
+  background: var(--green-dark);
+  border-color: var(--green);
+}
+
+.deduction-note h3,
+.deduction-note .deduction-footer {
+  color: var(--green-light);
+}
+
+/* Laboratory results */
+.lab-column:nth-child(2) {
+  background-color: #dcefe5;
+}
+
+.lab-column:nth-child(2) li,
+.lab-column:nth-child(2) h3 {
+  color: #245640;
+}
+
 </style>
 </head>
 
