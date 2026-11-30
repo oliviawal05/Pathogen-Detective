@@ -240,6 +240,26 @@ select {
 #CaseExplanation p {
   margin-top: 5px;
 }
+  
+/* Keep clinical and laboratory information readable */
+
+#CaseExplanation p {
+  text-align: left;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+#CaseExplanation ul,
+.case-section ul {
+  padding-left: 25px;
+  line-height: 1.8;
+}
+
+#CaseExplanation li,
+.case-section li {
+  margin-bottom: 6px;
+}
+
 
 @media (max-width: 700px) {
   .board {
