@@ -58,7 +58,12 @@ button, select {
 
   /* CASE SELECTION BUTTONS */
 
-
+.case-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
 .case-choice {
   background: linear-gradient(145deg, #254650, #172f39);
   color: #f3f7f5;
