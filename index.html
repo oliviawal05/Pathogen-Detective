@@ -350,6 +350,21 @@ header h1 {
 .pathogen-card:hover {
     border-color: #6fa88b;
 }
+  .history-entry {
+    background: #254650;
+    border-left: 4px solid #6fa88b;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 10px 0;
+}
+
+.history-entry p {
+    margin: 0 0 6px;
+}
+
+.history-entry strong {
+    color: #8fc5a5;
+}
 </style>
 </head>
 
@@ -535,6 +550,15 @@ header h1 {
       Click a card to eliminate it. Click it again to restore it.
       This is a manual tool only: you will not lose points for your eliminations.
     </p>
+    <div class="case-section">
+    <h3>Investigation History</h3>
+    <p class="small-note">
+        Review the questions you have asked and the answers received.
+    </p>
+    <div id="InvestigationHistory">
+        <p>No questions asked yet.</p>
+    </div>
+</div>
 
     <div class="board" id="PathogenBoard"></div>
 
@@ -894,6 +918,8 @@ function SelectCase(index) {
 
   // Reset the score and question counter
   questionsAsked = 0;
+  document.getElementById("InvestigationHistory").innerHTML =
+    "<p>No questions asked yet.</p>";
   score = 100;
  currentCaseRecorded = false;
 
@@ -2437,21 +2463,41 @@ function AskQuestion() {
 
   const answer = question.answers[answerName];
 
-  if (answer !== "YES" && answer !== "NO") {
+ if (answer !== "YES" && answer !== "NO") {
     document.getElementById("QuestionAnswer").textContent =
       "An answer is not available for this question and pathogen.";
     document.getElementById("QuestionAnswer").hidden = false;
     return;
-  }
+}
 
-  questionsAsked += 1;
-  score = Math.max(0, score - 5);
+questionsAsked += 1;
+score = Math.max(0, score - 5);
 
-  document.getElementById("QuestionAnswer").textContent =
+document.getElementById("QuestionAnswer").textContent =
     "Answer: " + answer + ".";
 
-  document.getElementById("QuestionAnswer").hidden = false;
+document.getElementById("QuestionAnswer").hidden = false;
+// Record question and YES/NO answer
+const history = document.getElementById("InvestigationHistory");
 
+if (questionsAsked === 1) {
+    history.innerHTML = "";
+}
+
+const entry = document.createElement("div");
+entry.className = "history-entry";
+
+const questionText = document.createElement("p");
+questionText.textContent = question.text;
+
+const answerText = document.createElement("strong");
+answerText.textContent = answer;
+
+entry.appendChild(questionText);
+entry.appendChild(answerText);
+
+history.appendChild(entry);
+// Add question and YES/NO answer to investigation history
   document.getElementById("QuestionCount").textContent =
     "Questions asked: " + questionsAsked + " | Score: " + score + " points";
 }
