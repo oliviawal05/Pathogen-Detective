@@ -1114,7 +1114,14 @@ document.getElementById("CaseAdditionalInformation").hidden =
   !currentCase.additionalInformation;
 
 fillList("CaseSymptoms", currentCase.symptoms);
-fillList("CaseLabs", currentCase.labs);
+if (![
+  "Bacillus anthracis",
+  "Mycobacterium tuberculosis"
+].includes(currentCase.name)) {
+  fillList("CaseLabs", currentCase.labs);
+} else {
+  fillList("CaseLabs", []);
+}
 
 // Show clinical tables only for Anthrax and Tuberculosis
 const showReferenceRanges = [
