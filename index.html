@@ -1113,15 +1113,13 @@ document.getElementById("CaseAdditionalInformation").hidden =
   !currentCase.additionalInformation;
 
 fillList("CaseSymptoms", currentCase.symptoms);
-
-fillList("CaseSymptoms", currentCase.symptoms);
 fillList("CaseLabs", currentCase.labs);
 
 // Show clinical tables only for Anthrax and Tuberculosis
 const showReferenceRanges = [
   "Bacillus anthracis",
   "Mycobacterium tuberculosis"
-].includes(currentCase.name);
+].includes(currentCase.title);
 
 const labItems = currentCase.labs || [];
 
@@ -1129,7 +1127,7 @@ document.getElementById("StandardLabsColumn").style.display =
   showReferenceRanges ? "none" : "block";
 
 document.getElementById("ReferenceLabsColumn").style.display = "none";
-alert("Case: " + currentCase.name + " | Table: " + showReferenceRanges);
+
 document.getElementById("ClinicalLabTableColumn").hidden =
   !showReferenceRanges;
 
