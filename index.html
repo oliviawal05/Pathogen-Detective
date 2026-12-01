@@ -93,8 +93,6 @@ button, select {
   margin-bottom: 8px;
   letter-spacing: 0.5px;
 }
-
-}
   
 .case-section {
   text-align: left;
@@ -1117,7 +1115,7 @@ fillList("CaseSymptoms", currentCase.symptoms);
 if (![
   "Bacillus anthracis",
   "Mycobacterium tuberculosis"
-].includes(currentCase.name)) {
+].includes(currentCase.answer)) {
   fillList("CaseLabs", currentCase.labs);
 } else {
   fillList("CaseLabs", []);
@@ -1127,7 +1125,7 @@ if (![
 const showReferenceRanges = [
   "Bacillus anthracis",
   "Mycobacterium tuberculosis"
-].includes(currentCase.name);
+].includes(currentCase.answer);
 
 const labItems = currentCase.labs || [];
 
